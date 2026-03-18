@@ -271,3 +271,7 @@ SPECTACULAR_SETTINGS = {
     # Schema generation
     'SERVE_PUBLIC_SCHEMA': True,
 }
+
+# Load Heroku-specific settings if deployed to Heroku
+if 'DYNO' in os.environ:
+    from .heroku_settings import *
